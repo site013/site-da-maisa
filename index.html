@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-pt">
+<head>
+    <meta charset="UTF-8">
+    <title>Nayma - Streaming</title>
+    <link rel="stylesheet" href="style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#e50914">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="apple-touch-icon" href="https://img.icons8.com/color/192/n.png">
+
+    <style>
+        /* Tela de Carregamento (Splash Screen) */
+        #loading {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            background: #0a0a0a;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.5s ease;
+        }
+
+        .loading-text {
+            color: #e50914;
+            font-family: Arial, sans-serif;
+            font-weight: 900;
+            font-size: 2.5rem;
+            letter-spacing: 8px;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.3; transform: scale(0.95); }
+            50% { opacity: 1; transform: scale(1); }
+            100% { opacity: 0.3; transform: scale(0.95); }
+        }
+
+        /* Estilos do Perfil - CORRIGIDOS PARA NÃO SOBREPOR */
+        .user-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            background-color: #e50914;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-weight: bold;
+            font-size: 18px;
+            text-transform: uppercase;
+            font-family: Arial, sans-serif;
+            border: 2px solid white;
+        }
+
+        .btn-sair {
+            background: #e50914;
+            border: none;
+            color: white;
+            padding: 8px 15px;
+            cursor: pointer;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        #nav-login { display: block; } 
+        #nav-perfil { display: none; }
+        
+        /* Ajuste do Login para mobile */
+        .login-btn-link {
+            color: white; 
+            text-decoration: none; 
+            font-weight: bold; 
+            background: #e50914; 
+            padding: 8px 20px; 
+            border-radius: 4px;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="loading">
+        <div class="loading-text">NAYMA</div>
+    </div>
+
+    <header>
+        <div class="logo">NAYMA</div>
+        
+        <div class="header-right">
+            <div id="nav-login">
+                <a href="login.html" class="login-btn-link">Login</a>
+            </div>
+
+            <div id="nav-perfil" class="user-area">
+                <div class="avatar" id="user-initial"></div>
+                <button class="btn-sair" onclick="confirmarSaida()">Sair</button>
+            </div>
+        </div>
+
+        <nav>
+            <ul>
+                <li><a href="index.html" style="color:#e50914">Início</a></li>
+                <li><a href="filmes.html">Filmes</a></li>
+                <li><a href="series.html">Séries</a></li>
+                <li><a href="animes.html">Animes</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h2>Todos os Filmes do site Nayma</h2>
+        <div class="vitrine">
+            <div class="card">
+                <a href="filmes.html">
+                    <img src="https://drive.google.com/thumbnail?id=16jsNnyHYV_oFhgCeMCTSVfC6yfv5AYJf&sz=w1000" alt="Filmes">
+                </a>
+            </div>
+        </div>
+
+        <h2>Todos os animes do site Nayma</h2>
+        <div class="vitrine">
+            <div class="card">
+                <a href="animes.html">
+                    <img src="https://drive.google.com/thumbnail?id=1Sj8QjhCZ1kD25QK_JsRRSqc7jY6lk9I1&sz=w1000" alt="Animes">
+                </a>
+            </div>
+        </div>
+        
+        <h2>Todas as Séries do site Nayma</h2>
+        <div class="vitrine">
+            <div class="card">
+                <a href="series.html">
+                    <img src="https://drive.google.com/thumbnail?id=1B8uZvlVKQO4T7R1RocOiQqtikrEGTa2u&sz=w1000" alt="series">
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <h2>Fotos da Maisa</h2>
+        <div class="vitrine">
+            <div class="card">
+                <a href="fotos_maisa.html">
+                    <img src="https://drive.google.com/thumbnail?id=1pH9yV-31dmynF8gu9e7sUtUy8yvXP-5t&sz=w1000" alt="Foto Maisa 1">
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const loader = document.getElementById('loading');
+                loader.style.opacity = '0';
+                setTimeout(() => loader.style.display = 'none', 500);
+            }, 1000);
+        });
+
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js');
+        }
+
+        function verificarSessao() {
+            const usuario = JSON.parse(localStorage.getItem('usuario_sessao'));
+            if (usuario) {
+                document.getElementById('nav-login').style.display = 'none';
+                document.getElementById('nav-perfil').style.display = 'flex';
+                document.getElementById('user-initial').innerText = usuario.nome.charAt(0);
+            }
+        }
+
+        function confirmarSaida() {
+            if (confirm("Você realmente deseja sair?")) {
+                localStorage.removeItem('usuario_sessao');
+                window.location.reload(); 
+            }
+        }
+
+        window.onload = verificarSessao;
+    </script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-pt">
+<head>
+    <meta charset="UTF-8">
+    <title>Nayma - Assistir Série</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body { background: #000; color: white; text-align: center; margin: 0; font-family: sans-serif; }
+        .container { padding: 20px; }
+        iframe { width: 100%; max-width: 1000px; height: 560px; border: 3px solid #e50914; border-radius: 10px; background: #111; margin-top: 20px; }
+        .btn-voltar { display: inline-block; margin-top: 20px; color: white; background: #e50914; padding: 12px 25px; text-decoration: none; border-radius: 5px; font-weight: bold; }
+        h1 { font-size: 1.5rem; margin-top: 20px; color: #e50914; }
+    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+    <div class="container">
+        <h1 id="titulo-video">Carregando episódio...</h1>
+        
+        <div id="player-container">
+            </div>
+
+        <br>
+        <a href="dona_de_mim.html" class="btn-voltar">← Voltar para episódios</a>
+    </div>
+
+    <script>
+        // Pega os parâmetros da URL (?id=...&ep=...)
+        const params = new URLSearchParams(window.location.search);
+        const videoId = params.get('id');
+        const epNumero = params.get('ep');
+
+        if (videoId) {
+            // Atualiza o título
+            document.getElementById('titulo-video').innerText = "Dona De Mim - Episódio " + (epNumero || "");
+            
+            // Monta o Player do Google Drive
+            const iframeHtml = `<iframe src="https://drive.google.com/file/d/${videoId}/preview" allowfullscreen="true"></iframe>`;
+            document.getElementById('player-container').innerHTML = iframeHtml;
+        } else {
+            document.getElementById('titulo-video').innerText = "Erro: Vídeo não encontrado.";
+        }
+
+        // Função de salvar progresso (seu código original)
+        function salvarProgresso() {
+            const usuarioLogado = JSON.parse(localStorage.getItem('usuario_sessao'));
+            if (usuarioLogado) {
+                const dadosPagina = {
+                    url: window.location.href,
+                    titulo: "Dona De Mim - EP " + epNumero,
+                    data: new Date().toLocaleDateString()
+                };
+                let usuarios = JSON.parse(localStorage.getItem('usuarios_nayma') || "[]");
+                usuarios = usuarios.map(u => {
+                    if (u.email === usuarioLogado.email) { u.ultimoVisto = dadosPagina; }
+                    return u;
+                });
+                localStorage.setItem('usuarios_nayma', JSON.stringify(usuarios));
+            }
+        }
+        window.onload = salvarProgresso;
+    </script>
+</body>
+</html>
